@@ -1,7 +1,9 @@
 import config from '../../config/config.ts';
 import authRoute from './auth.route.ts';
 import docsRoute from './docs.route.ts';
+import exportRoute from './export.route.ts';
 import mcpRoute from './mcp.route.ts';
+import testCaseRoute from './testCase.route.ts';
 import userRoute from './user.route.ts';
 import express from 'express';
 
@@ -19,6 +21,14 @@ const defaultRoutes = [
     {
         path: '/mcp',
         route: mcpRoute
+    },
+    {
+        path: '/api',
+        route: testCaseRoute
+    },
+    {
+        path: '/api/export',
+        route: exportRoute
     }
 ];
 

@@ -15,7 +15,35 @@ Building a React 19 + Vite + Shadcn/UI + Tailwind v4 application for QA testers 
 
 ## 📄 Page-by-Page Implementation Plan
 
-### 1. Dashboard/Home Page (`/`)
+### 1. Login Page (`/login`)
+
+**File**: `src/pages/LoginPage.tsx`
+
+**Components Needed**:
+
+- `LoginForm` - Main login form with email/password
+- `LoadingButton` - Submit button with loading state
+- `ErrorAlert` - Display authentication errors
+
+**Features**:
+
+- Email and password validation
+- Form submission with loading states
+- Error handling for invalid credentials
+- Redirect to dashboard after successful login
+- Integration with existing auth service
+
+**Types**:
+
+- Uses existing `LoginRequest` from `src/types/user.ts`
+- Uses existing `AuthResponse` from `src/types/user.ts`
+
+**API Integration**:
+
+- Uses existing `authService.login()` from `src/services/auth.ts`
+- Integrates with existing token management in `src/lib/api.ts`
+
+### 2. Dashboard/Home Page (`/`)
 
 **File**: `src/pages/Dashboard.tsx`
 

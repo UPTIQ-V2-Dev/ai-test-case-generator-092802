@@ -15,15 +15,16 @@ datasource db {
 }
 
 model User {
-  id              Int      @id @default(autoincrement())
-  email           String   @unique
+  id              Int           @id @default(autoincrement())
+  email           String        @unique
   name            String?
   password        String
-  role            Role     @default(USER)
-  isEmailVerified Boolean  @default(false)
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
+  role            Role          @default(USER)
+  isEmailVerified Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
   Token           Token[]
+  testCaseSets    TestCaseSet[]
 }
 
 model Token {
@@ -47,4 +48,36 @@ enum TokenType {
   REFRESH
   RESET_PASSWORD
   VERIFY_EMAIL
+}
+
+model TestCaseSet {
+  id          String     @id @default(cuid())
+  projectName String
+  moduleName  String
+  createdBy   String
+  date        String
+  version     String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  testCases   TestCase[]
+  user        User       @relation(fields: [userId], references: [id])
+  userId      Int
+}
+
+model TestCase {
+  id             String      @id @default(cuid())
+  testCaseId     String
+  testScenario   String
+  testCase       String
+  preCondition   String
+  testSteps      String[]
+  testData       String
+  expectedResult String
+  postCondition  String
+  actualResult   String?
+  status         String?
+  testCaseSet    TestCaseSet @relation(fields: [testCaseSetId], references: [id], onDelete: Cascade)
+  testCaseSetId  String
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
 }

@@ -2180,7 +2180,6 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
-    skipDuplicates?: boolean
   }
 
   /**
@@ -2199,7 +2198,6 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
-    skipDuplicates?: boolean
   }
 
   /**
@@ -3342,7 +3340,6 @@ export namespace Prisma {
      * The data used to create many Tokens.
      */
     data: TokenCreateManyInput | TokenCreateManyInput[]
-    skipDuplicates?: boolean
   }
 
   /**
@@ -3361,7 +3358,6 @@ export namespace Prisma {
      * The data used to create many Tokens.
      */
     data: TokenCreateManyInput | TokenCreateManyInput[]
-    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4492,7 +4488,6 @@ export namespace Prisma {
      * The data used to create many TestCaseSets.
      */
     data: TestCaseSetCreateManyInput | TestCaseSetCreateManyInput[]
-    skipDuplicates?: boolean
   }
 
   /**
@@ -4511,7 +4506,6 @@ export namespace Prisma {
      * The data used to create many TestCaseSets.
      */
     data: TestCaseSetCreateManyInput | TestCaseSetCreateManyInput[]
-    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -4717,6 +4711,7 @@ export namespace Prisma {
     testScenario: string | null
     testCase: string | null
     preCondition: string | null
+    testSteps: string | null
     testData: string | null
     expectedResult: string | null
     postCondition: string | null
@@ -4733,6 +4728,7 @@ export namespace Prisma {
     testScenario: string | null
     testCase: string | null
     preCondition: string | null
+    testSteps: string | null
     testData: string | null
     expectedResult: string | null
     postCondition: string | null
@@ -4768,6 +4764,7 @@ export namespace Prisma {
     testScenario?: true
     testCase?: true
     preCondition?: true
+    testSteps?: true
     testData?: true
     expectedResult?: true
     postCondition?: true
@@ -4784,6 +4781,7 @@ export namespace Prisma {
     testScenario?: true
     testCase?: true
     preCondition?: true
+    testSteps?: true
     testData?: true
     expectedResult?: true
     postCondition?: true
@@ -4890,7 +4888,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps: string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -5011,7 +5009,7 @@ export namespace Prisma {
       testScenario: string
       testCase: string
       preCondition: string
-      testSteps: string[]
+      testSteps: string
       testData: string
       expectedResult: string
       postCondition: string
@@ -5449,7 +5447,7 @@ export namespace Prisma {
     readonly testScenario: FieldRef<"TestCase", 'String'>
     readonly testCase: FieldRef<"TestCase", 'String'>
     readonly preCondition: FieldRef<"TestCase", 'String'>
-    readonly testSteps: FieldRef<"TestCase", 'String[]'>
+    readonly testSteps: FieldRef<"TestCase", 'String'>
     readonly testData: FieldRef<"TestCase", 'String'>
     readonly expectedResult: FieldRef<"TestCase", 'String'>
     readonly postCondition: FieldRef<"TestCase", 'String'>
@@ -5687,7 +5685,6 @@ export namespace Prisma {
      * The data used to create many TestCases.
      */
     data: TestCaseCreateManyInput | TestCaseCreateManyInput[]
-    skipDuplicates?: boolean
   }
 
   /**
@@ -5706,7 +5703,6 @@ export namespace Prisma {
      * The data used to create many TestCases.
      */
     data: TestCaseCreateManyInput | TestCaseCreateManyInput[]
-    skipDuplicates?: boolean
     /**
      * Choose, which related nodes to fetch as well
      */
@@ -5877,9 +5873,6 @@ export namespace Prisma {
    */
 
   export const TransactionIsolationLevel: {
-    ReadUncommitted: 'ReadUncommitted',
-    ReadCommitted: 'ReadCommitted',
-    RepeatableRead: 'RepeatableRead',
     Serializable: 'Serializable'
   };
 
@@ -5956,14 +5949,6 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-  export const QueryMode: {
-    default: 'default',
-    insensitive: 'insensitive'
-  };
-
-  export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
   export const NullsOrder: {
     first: 'first',
     last: 'last'
@@ -5985,13 +5970,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Int[]'
-   */
-  export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-  /**
    * Reference to a field of type 'String'
    */
   export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String'>
@@ -5999,23 +5977,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'String[]'
-   */
-  export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Role'
    */
   export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
-    
-
-
-  /**
-   * Reference to a field of type 'Role[]'
-   */
-  export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
     
 
 
@@ -6034,13 +5998,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'DateTime[]'
-   */
-  export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-  /**
    * Reference to a field of type 'TokenType'
    */
   export type EnumTokenTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TokenType'>
@@ -6048,23 +6005,9 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'TokenType[]'
-   */
-  export type ListEnumTokenTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TokenType[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-  /**
-   * Reference to a field of type 'Float[]'
-   */
-  export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
     
   /**
    * Deep Input Types
@@ -6302,7 +6245,7 @@ export namespace Prisma {
     testScenario?: StringFilter<"TestCase"> | string
     testCase?: StringFilter<"TestCase"> | string
     preCondition?: StringFilter<"TestCase"> | string
-    testSteps?: StringNullableListFilter<"TestCase">
+    testSteps?: StringFilter<"TestCase"> | string
     testData?: StringFilter<"TestCase"> | string
     expectedResult?: StringFilter<"TestCase"> | string
     postCondition?: StringFilter<"TestCase"> | string
@@ -6341,7 +6284,7 @@ export namespace Prisma {
     testScenario?: StringFilter<"TestCase"> | string
     testCase?: StringFilter<"TestCase"> | string
     preCondition?: StringFilter<"TestCase"> | string
-    testSteps?: StringNullableListFilter<"TestCase">
+    testSteps?: StringFilter<"TestCase"> | string
     testData?: StringFilter<"TestCase"> | string
     expectedResult?: StringFilter<"TestCase"> | string
     postCondition?: StringFilter<"TestCase"> | string
@@ -6382,7 +6325,7 @@ export namespace Prisma {
     testScenario?: StringWithAggregatesFilter<"TestCase"> | string
     testCase?: StringWithAggregatesFilter<"TestCase"> | string
     preCondition?: StringWithAggregatesFilter<"TestCase"> | string
-    testSteps?: StringNullableListFilter<"TestCase">
+    testSteps?: StringWithAggregatesFilter<"TestCase"> | string
     testData?: StringWithAggregatesFilter<"TestCase"> | string
     expectedResult?: StringWithAggregatesFilter<"TestCase"> | string
     postCondition?: StringWithAggregatesFilter<"TestCase"> | string
@@ -6634,7 +6577,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps?: TestCaseCreatetestStepsInput | string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -6651,7 +6594,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps?: TestCaseCreatetestStepsInput | string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -6668,7 +6611,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string
@@ -6685,7 +6628,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string
@@ -6702,7 +6645,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps?: TestCaseCreatetestStepsInput | string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -6719,7 +6662,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string
@@ -6735,7 +6678,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string
@@ -6748,8 +6691,8 @@ export namespace Prisma {
 
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -6759,8 +6702,8 @@ export namespace Prisma {
 
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6768,14 +6711,13 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type StringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6783,14 +6725,13 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
     not?: NestedStringNullableFilter<$PrismaModel> | string | null
   }
 
   export type EnumRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
     not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
   }
 
@@ -6801,8 +6742,8 @@ export namespace Prisma {
 
   export type DateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -6878,8 +6819,8 @@ export namespace Prisma {
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -6894,8 +6835,8 @@ export namespace Prisma {
 
   export type StringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6903,7 +6844,6 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
     not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedStringFilter<$PrismaModel>
@@ -6912,8 +6852,8 @@ export namespace Prisma {
 
   export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -6921,7 +6861,6 @@ export namespace Prisma {
     contains?: string | StringFieldRefInput<$PrismaModel>
     startsWith?: string | StringFieldRefInput<$PrismaModel>
     endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
     not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
@@ -6930,8 +6869,8 @@ export namespace Prisma {
 
   export type EnumRoleWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
     not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRoleFilter<$PrismaModel>
@@ -6948,8 +6887,8 @@ export namespace Prisma {
 
   export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -6962,8 +6901,8 @@ export namespace Prisma {
 
   export type EnumTokenTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.TokenType | EnumTokenTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TokenType[]
+    notIn?: $Enums.TokenType[]
     not?: NestedEnumTokenTypeFilter<$PrismaModel> | $Enums.TokenType
   }
 
@@ -7014,8 +6953,8 @@ export namespace Prisma {
 
   export type EnumTokenTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TokenType | EnumTokenTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TokenType[]
+    notIn?: $Enums.TokenType[]
     not?: NestedEnumTokenTypeWithAggregatesFilter<$PrismaModel> | $Enums.TokenType
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTokenTypeFilter<$PrismaModel>
@@ -7076,14 +7015,6 @@ export namespace Prisma {
     userId?: SortOrder
   }
 
-  export type StringNullableListFilter<$PrismaModel = never> = {
-    equals?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    has?: string | StringFieldRefInput<$PrismaModel> | null
-    hasEvery?: string[] | ListStringFieldRefInput<$PrismaModel>
-    hasSome?: string[] | ListStringFieldRefInput<$PrismaModel>
-    isEmpty?: boolean
-  }
-
   export type TestCaseSetScalarRelationFilter = {
     is?: TestCaseSetWhereInput
     isNot?: TestCaseSetWhereInput
@@ -7112,6 +7043,7 @@ export namespace Prisma {
     testScenario?: SortOrder
     testCase?: SortOrder
     preCondition?: SortOrder
+    testSteps?: SortOrder
     testData?: SortOrder
     expectedResult?: SortOrder
     postCondition?: SortOrder
@@ -7128,6 +7060,7 @@ export namespace Prisma {
     testScenario?: SortOrder
     testCase?: SortOrder
     preCondition?: SortOrder
+    testSteps?: SortOrder
     testData?: SortOrder
     expectedResult?: SortOrder
     postCondition?: SortOrder
@@ -7324,19 +7257,10 @@ export namespace Prisma {
     deleteMany?: TestCaseScalarWhereInput | TestCaseScalarWhereInput[]
   }
 
-  export type TestCaseCreatetestStepsInput = {
-    set: string[]
-  }
-
   export type TestCaseSetCreateNestedOneWithoutTestCasesInput = {
     create?: XOR<TestCaseSetCreateWithoutTestCasesInput, TestCaseSetUncheckedCreateWithoutTestCasesInput>
     connectOrCreate?: TestCaseSetCreateOrConnectWithoutTestCasesInput
     connect?: TestCaseSetWhereUniqueInput
-  }
-
-  export type TestCaseUpdatetestStepsInput = {
-    set?: string[]
-    push?: string | string[]
   }
 
   export type TestCaseSetUpdateOneRequiredWithoutTestCasesNestedInput = {
@@ -7349,8 +7273,8 @@ export namespace Prisma {
 
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -7360,8 +7284,8 @@ export namespace Prisma {
 
   export type NestedStringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -7374,8 +7298,8 @@ export namespace Prisma {
 
   export type NestedStringNullableFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -7388,8 +7312,8 @@ export namespace Prisma {
 
   export type NestedEnumRoleFilter<$PrismaModel = never> = {
     equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
     not?: NestedEnumRoleFilter<$PrismaModel> | $Enums.Role
   }
 
@@ -7400,8 +7324,8 @@ export namespace Prisma {
 
   export type NestedDateTimeFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -7411,8 +7335,8 @@ export namespace Prisma {
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
-    in?: number[] | ListIntFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -7427,8 +7351,8 @@ export namespace Prisma {
 
   export type NestedFloatFilter<$PrismaModel = never> = {
     equals?: number | FloatFieldRefInput<$PrismaModel>
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel>
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel>
+    in?: number[]
+    notIn?: number[]
     lt?: number | FloatFieldRefInput<$PrismaModel>
     lte?: number | FloatFieldRefInput<$PrismaModel>
     gt?: number | FloatFieldRefInput<$PrismaModel>
@@ -7438,8 +7362,8 @@ export namespace Prisma {
 
   export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    in?: string[]
+    notIn?: string[]
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -7455,8 +7379,8 @@ export namespace Prisma {
 
   export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    in?: string[] | null
+    notIn?: string[] | null
     lt?: string | StringFieldRefInput<$PrismaModel>
     lte?: string | StringFieldRefInput<$PrismaModel>
     gt?: string | StringFieldRefInput<$PrismaModel>
@@ -7472,8 +7396,8 @@ export namespace Prisma {
 
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
     lt?: number | IntFieldRefInput<$PrismaModel>
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
@@ -7483,8 +7407,8 @@ export namespace Prisma {
 
   export type NestedEnumRoleWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.Role | EnumRoleFieldRefInput<$PrismaModel>
-    in?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
-    notIn?: $Enums.Role[] | ListEnumRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.Role[]
+    notIn?: $Enums.Role[]
     not?: NestedEnumRoleWithAggregatesFilter<$PrismaModel> | $Enums.Role
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumRoleFilter<$PrismaModel>
@@ -7501,8 +7425,8 @@ export namespace Prisma {
 
   export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel>
-    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
-    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel>
+    in?: Date[] | string[]
+    notIn?: Date[] | string[]
     lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
     gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
@@ -7515,15 +7439,15 @@ export namespace Prisma {
 
   export type NestedEnumTokenTypeFilter<$PrismaModel = never> = {
     equals?: $Enums.TokenType | EnumTokenTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TokenType[]
+    notIn?: $Enums.TokenType[]
     not?: NestedEnumTokenTypeFilter<$PrismaModel> | $Enums.TokenType
   }
 
   export type NestedEnumTokenTypeWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.TokenType | EnumTokenTypeFieldRefInput<$PrismaModel>
-    in?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
-    notIn?: $Enums.TokenType[] | ListEnumTokenTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.TokenType[]
+    notIn?: $Enums.TokenType[]
     not?: NestedEnumTokenTypeWithAggregatesFilter<$PrismaModel> | $Enums.TokenType
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumTokenTypeFilter<$PrismaModel>
@@ -7554,7 +7478,6 @@ export namespace Prisma {
 
   export type TokenCreateManyUserInputEnvelope = {
     data: TokenCreateManyUserInput | TokenCreateManyUserInput[]
-    skipDuplicates?: boolean
   }
 
   export type TestCaseSetCreateWithoutUserInput = {
@@ -7588,7 +7511,6 @@ export namespace Prisma {
 
   export type TestCaseSetCreateManyUserInputEnvelope = {
     data: TestCaseSetCreateManyUserInput | TestCaseSetCreateManyUserInput[]
-    skipDuplicates?: boolean
   }
 
   export type TokenUpsertWithWhereUniqueWithoutUserInput = {
@@ -7719,7 +7641,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps?: TestCaseCreatetestStepsInput | string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -7735,7 +7657,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps?: TestCaseCreatetestStepsInput | string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -7752,7 +7674,6 @@ export namespace Prisma {
 
   export type TestCaseCreateManyTestCaseSetInputEnvelope = {
     data: TestCaseCreateManyTestCaseSetInput | TestCaseCreateManyTestCaseSetInput[]
-    skipDuplicates?: boolean
   }
 
   export type UserCreateWithoutTestCaseSetsInput = {
@@ -7808,7 +7729,7 @@ export namespace Prisma {
     testScenario?: StringFilter<"TestCase"> | string
     testCase?: StringFilter<"TestCase"> | string
     preCondition?: StringFilter<"TestCase"> | string
-    testSteps?: StringNullableListFilter<"TestCase">
+    testSteps?: StringFilter<"TestCase"> | string
     testData?: StringFilter<"TestCase"> | string
     expectedResult?: StringFilter<"TestCase"> | string
     postCondition?: StringFilter<"TestCase"> | string
@@ -8004,7 +7925,7 @@ export namespace Prisma {
     testScenario: string
     testCase: string
     preCondition: string
-    testSteps?: TestCaseCreatetestStepsInput | string[]
+    testSteps: string
     testData: string
     expectedResult: string
     postCondition: string
@@ -8020,7 +7941,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string
@@ -8036,7 +7957,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string
@@ -8052,7 +7973,7 @@ export namespace Prisma {
     testScenario?: StringFieldUpdateOperationsInput | string
     testCase?: StringFieldUpdateOperationsInput | string
     preCondition?: StringFieldUpdateOperationsInput | string
-    testSteps?: TestCaseUpdatetestStepsInput | string[]
+    testSteps?: StringFieldUpdateOperationsInput | string
     testData?: StringFieldUpdateOperationsInput | string
     expectedResult?: StringFieldUpdateOperationsInput | string
     postCondition?: StringFieldUpdateOperationsInput | string

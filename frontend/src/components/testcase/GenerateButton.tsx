@@ -8,9 +8,14 @@ interface GenerateButtonProps {
 }
 
 export const GenerateButton = ({ onClick, disabled, loading }: GenerateButtonProps) => {
+    const handleClick = () => {
+        console.log('GenerateButton clicked');
+        onClick();
+    };
+
     return (
         <Button
-            onClick={onClick}
+            onClick={handleClick}
             disabled={disabled || loading}
             size='lg'
             className='bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3 text-lg'

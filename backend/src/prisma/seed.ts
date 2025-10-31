@@ -58,12 +58,12 @@ async function main() {
                         testScenario: 'Verify successful login with valid credentials',
                         testCase: 'User should be able to login with valid email and password',
                         preCondition: 'User account exists and is active',
-                        testSteps: [
+                        testSteps: JSON.stringify([
                             'Navigate to login page',
                             'Enter valid email address',
                             'Enter valid password',
                             'Click login button'
-                        ],
+                        ]),
                         testData: 'Email: user@example.com, Password: ValidPass123!',
                         expectedResult: 'User is successfully logged in and redirected to dashboard',
                         postCondition: 'User session is created and user is authenticated',
@@ -76,12 +76,12 @@ async function main() {
                         testScenario: 'Verify login failure with invalid credentials',
                         testCase: 'User should not be able to login with invalid email or password',
                         preCondition: 'User is on the login page',
-                        testSteps: [
+                        testSteps: JSON.stringify([
                             'Navigate to login page',
                             'Enter invalid email or password',
                             'Click login button',
                             'Verify error message is displayed'
-                        ],
+                        ]),
                         testData: 'Email: invalid@example.com, Password: wrongpass',
                         expectedResult: 'Login fails and appropriate error message is displayed',
                         postCondition: 'User remains on login page, no session is created',

@@ -86,9 +86,6 @@ Prisma.NullTypes = {
  * Enums
  */
 exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
-  ReadUncommitted: 'ReadUncommitted',
-  ReadCommitted: 'ReadCommitted',
-  RepeatableRead: 'RepeatableRead',
   Serializable: 'Serializable'
 });
 
@@ -145,11 +142,6 @@ exports.Prisma.TestCaseScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
-};
-
-exports.Prisma.QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
 };
 
 exports.Prisma.NullsOrder = {
@@ -212,18 +204,17 @@ const config = {
   "datasourceNames": [
     "db"
   ],
-  "activeProvider": "postgresql",
-  "postinstall": false,
+  "activeProvider": "sqlite",
   "inlineDatasources": {
     "db": {
       "url": {
-        "fromEnvVar": "DATABASE_URL",
-        "value": null
+        "fromEnvVar": null,
+        "value": "file:./dev.db"
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel User {\n  id              Int           @id @default(autoincrement())\n  email           String        @unique\n  name            String?\n  password        String\n  role            Role          @default(USER)\n  isEmailVerified Boolean       @default(false)\n  createdAt       DateTime      @default(now())\n  updatedAt       DateTime      @updatedAt\n  Token           Token[]\n  testCaseSets    TestCaseSet[]\n}\n\nmodel Token {\n  id          Int       @id @default(autoincrement())\n  token       String\n  type        TokenType\n  expires     DateTime\n  blacklisted Boolean\n  createdAt   DateTime  @default(now())\n  user        User      @relation(fields: [userId], references: [id])\n  userId      Int\n}\n\nenum Role {\n  USER\n  ADMIN\n}\n\nenum TokenType {\n  ACCESS\n  REFRESH\n  RESET_PASSWORD\n  VERIFY_EMAIL\n}\n\nmodel TestCaseSet {\n  id          String     @id @default(cuid())\n  projectName String\n  moduleName  String\n  createdBy   String\n  date        String\n  version     String?\n  createdAt   DateTime   @default(now())\n  updatedAt   DateTime   @updatedAt\n  testCases   TestCase[]\n  user        User       @relation(fields: [userId], references: [id])\n  userId      Int\n}\n\nmodel TestCase {\n  id             String      @id @default(cuid())\n  testCaseId     String\n  testScenario   String\n  testCase       String\n  preCondition   String\n  testSteps      String[]\n  testData       String\n  expectedResult String\n  postCondition  String\n  actualResult   String?\n  status         String?\n  testCaseSet    TestCaseSet @relation(fields: [testCaseSetId], references: [id], onDelete: Cascade)\n  testCaseSetId  String\n  createdAt      DateTime    @default(now())\n  updatedAt      DateTime    @updatedAt\n}\n",
-  "inlineSchemaHash": "620e7ae4924bbd6eae16d86578d4241357711cf9852c45ec475da6a4415de1a3",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = \"file:./dev.db\"\n}\n\nmodel User {\n  id              Int           @id @default(autoincrement())\n  email           String        @unique\n  name            String?\n  password        String\n  role            Role          @default(USER)\n  isEmailVerified Boolean       @default(false)\n  createdAt       DateTime      @default(now())\n  updatedAt       DateTime      @updatedAt\n  Token           Token[]\n  testCaseSets    TestCaseSet[]\n}\n\nmodel Token {\n  id          Int       @id @default(autoincrement())\n  token       String\n  type        TokenType\n  expires     DateTime\n  blacklisted Boolean\n  createdAt   DateTime  @default(now())\n  user        User      @relation(fields: [userId], references: [id])\n  userId      Int\n}\n\nenum Role {\n  USER\n  ADMIN\n}\n\nenum TokenType {\n  ACCESS\n  REFRESH\n  RESET_PASSWORD\n  VERIFY_EMAIL\n}\n\nmodel TestCaseSet {\n  id          String     @id @default(cuid())\n  projectName String\n  moduleName  String\n  createdBy   String\n  date        String\n  version     String?\n  createdAt   DateTime   @default(now())\n  updatedAt   DateTime   @updatedAt\n  testCases   TestCase[]\n  user        User       @relation(fields: [userId], references: [id])\n  userId      Int\n}\n\nmodel TestCase {\n  id             String      @id @default(cuid())\n  testCaseId     String\n  testScenario   String\n  testCase       String\n  preCondition   String\n  testSteps      String\n  testData       String\n  expectedResult String\n  postCondition  String\n  actualResult   String?\n  status         String?\n  testCaseSet    TestCaseSet @relation(fields: [testCaseSetId], references: [id], onDelete: Cascade)\n  testCaseSetId  String\n  createdAt      DateTime    @default(now())\n  updatedAt      DateTime    @updatedAt\n}\n",
+  "inlineSchemaHash": "4958799d4b3ae7ebd5be629594175f0eb6e1f625f65809d445cb925b0a99423f",
   "copyEngine": true
 }
 config.dirname = '/'
@@ -241,9 +232,7 @@ config.engineWasm = {
 config.compilerWasm = undefined
 
 config.injectableEdgeEnv = () => ({
-  parsed: {
-    DATABASE_URL: typeof globalThis !== 'undefined' && globalThis['DATABASE_URL'] || typeof process !== 'undefined' && process.env && process.env.DATABASE_URL || undefined
-  }
+  parsed: {}
 })
 
 if (typeof globalThis !== 'undefined' && globalThis['DEBUG'] || typeof process !== 'undefined' && process.env && process.env.DEBUG || undefined) {

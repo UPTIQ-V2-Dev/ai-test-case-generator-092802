@@ -44,33 +44,48 @@ export const DashboardPage = () => {
     };
 
     const handleGenerateTestCases = async () => {
-        // Validate form data
-        if (!projectInfo.projectName.trim()) {
-            toast.error('Please enter a project name');
-            return;
-        }
-        if (!projectInfo.moduleName.trim()) {
-            toast.error('Please enter a module name');
-            return;
-        }
-        if (!projectInfo.createdBy.trim()) {
-            toast.error('Please enter your name');
-            return;
-        }
-        if (!scenario.trim()) {
-            toast.error('Please enter a test scenario description');
-            return;
-        }
+        try {
+            console.log('handleGenerateTestCases called');
 
-        const request = {
-            projectInfo,
-            scenario: scenario.trim()
-        };
+            // Validate form data
+            if (!projectInfo.projectName.trim()) {
+                toast.error('Please enter a project name');
+                return;
+            }
+            if (!projectInfo.moduleName.trim()) {
+                toast.error('Please enter a module name');
+                return;
+            }
+            if (!projectInfo.createdBy.trim()) {
+                toast.error('Please enter your name');
+                return;
+            }
+            if (!scenario.trim()) {
+                toast.error('Please enter a test scenario description');
+                return;
+            }
 
-        const result = await generateMutation.mutateAsync(request);
+            const request = {
+                projectInfo,
+                scenario: scenario.trim()
+            };
 
-        if (result.success) {
-            setTestCases(result.testCases);
+            console.log('Making test case generation request:', request);
+
+            const result = await generateMutation.mutateAsync(request);
+
+            console.log('Received result:', result);
+
+            if (result.success) {
+                setTestCases(result.testCases);
+                console.log('Test cases updated in state:', result.testCases);
+            } else {
+                console.error('Generation failed:', result.message);
+                toast.error(result.message || 'Failed to generate test cases');
+            }
+        } catch (error) {
+            console.error('Error in handleGenerateTestCases:', error);
+            toast.error('An unexpected error occurred. Please try again.');
         }
     };
 

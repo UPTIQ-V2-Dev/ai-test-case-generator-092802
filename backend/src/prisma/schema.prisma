@@ -10,8 +10,8 @@ generator client {
 }
 
 datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
+  provider = "sqlite"
+  url      = "file:./dev.db"
 }
 
 model User {
@@ -70,7 +70,7 @@ model TestCase {
   testScenario   String
   testCase       String
   preCondition   String
-  testSteps      String[]
+  testSteps      String
   testData       String
   expectedResult String
   postCondition  String

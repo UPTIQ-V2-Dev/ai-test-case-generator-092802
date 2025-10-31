@@ -8,17 +8,30 @@ import httpStatus from 'http-status';
  */
 const createTestCaseSet = async (testCaseSetData) => {
     const { testCases, ...testCaseSetInfo } = testCaseSetData;
-    return await prisma.testCaseSet.create({
+    // Convert testSteps array to JSON string for SQLite storage
+    const testCasesForDb = testCases.map(tc => ({
+        ...tc,
+        testSteps: JSON.stringify(tc.testSteps)
+    }));
+    const result = await prisma.testCaseSet.create({
         data: {
             ...testCaseSetInfo,
             testCases: {
-                create: testCases
+                create: testCasesForDb
             }
         },
         include: {
             testCases: true
         }
     });
+    // Convert testSteps back to array for response
+    return {
+        ...result,
+        testCases: result.testCases.map(tc => ({
+            ...tc,
+            testSteps: JSON.parse(tc.testSteps)
+        }))
+    };
 };
 /**
  * Query test case sets
@@ -43,7 +56,14 @@ const queryTestCaseSets = async (filter, options) => {
         take: limit,
         orderBy: sortBy ? { [sortBy]: sortType } : { createdAt: 'desc' }
     });
-    return testCaseSets;
+    // Convert testSteps back to array for response
+    return testCaseSets.map(set => ({
+        ...set,
+        testCases: set.testCases.map(tc => ({
+            ...tc,
+            testSteps: JSON.parse(tc.testSteps)
+        }))
+    }));
 };
 /**
  * Get test case set by id
@@ -56,12 +76,22 @@ const getTestCaseSetById = async (id, userId) => {
     if (userId) {
         whereClause.userId = userId;
     }
-    return await prisma.testCaseSet.findUnique({
+    const result = await prisma.testCaseSet.findUnique({
         where: whereClause,
         include: {
             testCases: true
         }
     });
+    if (!result)
+        return null;
+    // Convert testSteps back to array for response
+    return {
+        ...result,
+        testCases: result.testCases.map(tc => ({
+            ...tc,
+            testSteps: JSON.parse(tc.testSteps)
+        }))
+    };
 };
 /**
  * Update test case set by id
@@ -78,20 +108,32 @@ const updateTestCaseSetById = async (testCaseSetId, userId, updateBody) => {
     const { testCases, ...testCaseSetUpdate } = updateBody;
     // If testCases are provided, delete existing ones and create new ones
     if (testCases) {
+        // Convert testSteps array to JSON string for SQLite storage
+        const testCasesForDb = testCases.map(tc => ({
+            ...tc,
+            testSteps: JSON.stringify(tc.testSteps)
+        }));
         const updatedTestCaseSet = await prisma.testCaseSet.update({
             where: { id: testCaseSetId },
             data: {
                 ...testCaseSetUpdate,
                 testCases: {
                     deleteMany: {},
-                    create: testCases
+                    create: testCasesForDb
                 }
             },
             include: {
                 testCases: true
             }
         });
-        return updatedTestCaseSet;
+        // Convert testSteps back to array for response
+        return {
+            ...updatedTestCaseSet,
+            testCases: updatedTestCaseSet.testCases.map(tc => ({
+                ...tc,
+                testSteps: JSON.parse(tc.testSteps)
+            }))
+        };
     }
     else {
         // Only update test case set info without touching test cases
@@ -102,7 +144,14 @@ const updateTestCaseSetById = async (testCaseSetId, userId, updateBody) => {
                 testCases: true
             }
         });
-        return updatedTestCaseSet;
+        // Convert testSteps back to array for response
+        return {
+            ...updatedTestCaseSet,
+            testCases: updatedTestCaseSet.testCases.map(tc => ({
+                ...tc,
+                testSteps: JSON.parse(tc.testSteps)
+            }))
+        };
     }
 };
 /**
